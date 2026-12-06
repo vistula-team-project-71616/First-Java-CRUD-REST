@@ -17,8 +17,12 @@ public class CustomerService {
 		this.repository = repository;
 	}
 
-	public List<Customer> findAll() {
-		return repository.findAll();
+	// name is the optional ?name= filter: no name means all customers
+	public List<Customer> findAll(String name) {
+		if (name == null || name.isBlank()) {
+			return repository.findAll();
+		}
+		return repository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
 	}
 
 	public Customer findById(Long id) {

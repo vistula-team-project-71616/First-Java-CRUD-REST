@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -27,10 +28,10 @@ public class CustomerRestController {
 		this.service = service;
 	}
 
-	// 200 OK
+	// 200 OK. GET /api/customers?name=John returns only matching customers
 	@GetMapping
-	public List<Customer> getAll() {
-		return service.findAll();
+	public List<Customer> getAll(@RequestParam(required = false) String name) {
+		return service.findAll(name);
 	}
 
 	// 200 OK, or 404 if there is no such customer
